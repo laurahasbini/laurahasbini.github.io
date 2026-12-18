@@ -1,0 +1,81 @@
+/* ==========================================================================
+   LAURA THEME - LIGHT VERSION
+   Palette inspired by:
+     https://coolors.co/palette/0081a7-00afb9-fdfcdc-fed9b7-f07167
+     https://coolors.co/palette/ffa69e-faf3dd-b8f2e6-aed9e0-5e6472
+   Per-section accent colours (research, insurance, impact, communication,
+   creative) are defined in _sass/layout/_sections.scss.
+   ========================================================================== */
+
+/* Palette */
+$palette-cerulean           : #0081a7;
+$palette-teal               : #00afb9;
+$palette-cream              : #fdfcdc;
+$palette-peach              : #fed9b7;
+$palette-coral              : #f07167;
+$palette-salmon             : #ffa69e;
+$palette-linen              : #faf3dd;
+$palette-mint               : #b8f2e6;
+$palette-powder             : #aed9e0;
+$palette-slate              : #5e6472;
+
+/* Color codes used for the theme */
+$primary-color              : #d62828;   // research red, the site's main accent
+$dark-primary-color         : mix(#000, $primary-color, 40%);
+$darker-primary-color       : mix(#000, $primary-color, 60%);
+$light-primary-color        : mix(#fff, $primary-color, 50%);
+$lighter-primary-color      : mix(#fff, $primary-color, 90%);
+$background                 : #fffcf5;   // warm off-white, between cream and white
+$background-light           : #ffffff;
+$background-lighter         : $palette-linen;
+$text                       : #2f333b;   // darker slate, for readable body text
+$text-muted                 : $palette-slate;
+$link                       : $primary-color;
+$link-dark                  : mix(#000, $link, 25%);
+$link-light                 : mix(#fff, $link, 25%);
+$footer                     : $palette-linen;
+$border                     : mix(#fff, $palette-slate, 80%);
+$border-dark                : mix(#fff, $palette-slate, 60%);
+
+/* Color codes used for the site */
+$danger-color               : #d62828;
+$info-color                 : $palette-cerulean;
+$notice-color               : $palette-teal;
+$success-color              : #2a9d8f;
+$warning-color              : #f4a261;
+
+/* Other basic settings for the template */
+$border-radius              : 6px;
+$box-shadow                 : 0 1px 3px rgba(47, 51, 59, 0.12);
+$global-transition          : all 0.2s ease-in-out;
+$masthead-height            : 70px;
+$navicon-width              : 28px;
+$navicon-height             : 4px;
+$sidebar-link-max-width     : 250px;
+$sidebar-screen-min-width   : 1024px;
+
+/* Light theme for the site */
+:root {
+  --global-base-color                 : #{$primary-color};
+  --global-bg-color                   : #{$background};
+  --global-card-bg-color              : #{$background-light};
+  --global-footer-bg-color            : #{$footer};
+  --global-border-color               : #{$border};
+  --global-dark-border-color          : #{$border-dark};
+  --global-code-background-color      : #{$background-lighter};
+  --global-code-text-color            : #{$darker-primary-color};
+  --global-fig-caption-color          : #{$text-muted};
+  --global-link-color                 : #{$link};
+  --global-link-color-hover           : #{$link-dark};
+  --global-link-color-visited         : #{$link};
+  --global-masthead-link-color        : #{$text};
+  --global-masthead-link-color-hover  : #{$primary-color};
+  --global-text-color                 : #{$text};
+  --global-text-color-light           : #{$text-muted};
+  --global-thead-color                : #{$background-lighter};
+  --global-shadow                     : #{$box-shadow};
+}
+
+footer {
+  color: #{$text};
+}

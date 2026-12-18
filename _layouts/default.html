@@ -11,7 +11,8 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  {% comment %} The section (research, insurance, impact, communication, creative) sets the accent colour, see _sass/layout/_sections.scss {% endcomment %}
+  <body class="section-{{ page.section | default: 'research' }}">
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

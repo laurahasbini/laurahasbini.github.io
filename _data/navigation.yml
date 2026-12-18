@@ -4,30 +4,36 @@
 # links. Removing a link prevents it from showing in the header, but does not
 # prevent it from being included in the site.
 #
-# NOTE that only one of the CV options should be selected, the first is for the
-#      Markdown formatted page while the second is generated using JSON.
+# `section` gives the colour of the menu entry's underline
+# (research, insurance, impact, communication or creative, see _sass/layout/_sections.scss).
 
 main:
   - title: "Publications"
     url: /publications/
+    section: research
 
   - title: "Conferences & Workshops"
-    url: /talks/    
+    url: /talks/
+    section: research
 
   - title: "Teaching"
-    url: /teaching/    
-    
+    url: /teaching/
+    section: research
+
   # - title: "Blog Posts"
   #   url: /year-archive/
-    
+
   - title: "CV"
     url: /cv/
-  
-  - title: "Medias"
+    section: research
+
+  - title: "Media"
     url: /medias/
+    section: communication
 
   - title: "Portfolio"
     url: /portfolio/
-    
+    section: creative
+
   # - title: "Guide"
   #   url: /markdown/

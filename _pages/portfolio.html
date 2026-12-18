@@ -3,12 +3,47 @@ layout: archive
 title: "Portfolio"
 permalink: /portfolio/
 author_profile: true
+section: creative
 ---
 
 {% include base_path %}
 
+{% comment %} Introduction: edit the text below freely (it is Markdown). {% endcomment %}
+{% capture intro %}
+Alongside my research, I take part in **art–science projects**: collaborations with dancers, artists and
+collectives in which climate, the ocean and extreme events become material for performances and other creative
+work. These projects are a way to share climate science beyond papers and conferences, and to learn from artists
+new ways of telling stories about a changing world.
 
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
+Below are the projects I have been part of. Most of them can be watched directly on this page.
+{% endcapture %}
+<div class="section-intro portfolio-intro">{{ intro | markdownify }}</div>
 
+{% comment %} Projects are sorted by their `order` field (1 = first); projects without one come last. {% endcomment %}
+{% assign projects = site.portfolio | sort: "order", "last" %}
+
+<div class="portfolio">
+  {% for post in projects %}
+    <article class="project">
+      {% if post.video or post.image %}
+        <div class="project__media">
+          {% if post.video %}
+            {% include video-embed.html video=post.video title=post.title %}
+          {% else %}
+            <img src="{{ post.image | prepend: '/images/' | prepend: base_path }}" alt="{{ post.title | escape }}" loading="lazy">
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="project__text">
+        <span class="project__number">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+        <h2 class="project__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h2>
+        {% if post.subtitle %}<p class="project__subtitle">{{ post.subtitle }}</p>{% endif %}
+        <div class="project__description">{{ post.content }}</div>
+        {% if post.link %}
+          <a class="btn--section" href="{{ post.link }}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>{{ post.link_label | default: "More" }}</a>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

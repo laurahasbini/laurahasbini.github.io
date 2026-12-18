@@ -1,0 +1,50 @@
+{% comment %}
+  One media appearance (press article, LinkedIn post, interview...) shown as a card.
+
+  Front matter used:
+    title   : headline of the article / post
+    media   : outlet name, e.g. "Le Monde", "Generali Climate Lab"
+    kind    : e.g. "Press article", "LinkedIn post", "Interview", "Podcast"
+    date    : publication date
+    link    : URL of the original article / post
+    image   : illustration, file in /images/ (e.g. "medias/2026_02_LeMonde.jpg") or a full URL
+    quote   : optional short quote or summary shown on the card
+  Without an image, a coloured tile with the outlet's name is shown instead.
+{% endcomment %}
+{% include base_path %}
+
+{% assign kind = post.kind | default: "Press article" %}
+{% if kind contains "LinkedIn" %}{% assign kind_icon = "fa-brands fa-linkedin" %}
+{% elsif kind contains "Podcast" %}{% assign kind_icon = "fa-solid fa-podcast" %}
+{% elsif kind contains "Video" or kind contains "TV" %}{% assign kind_icon = "fa-solid fa-video" %}
+{% else %}{% assign kind_icon = "fa-solid fa-newspaper" %}{% endif %}
+
+<article class="media-card" itemscope itemtype="http://schema.org/Article">
+  {% if post.link %}
+  <a class="media-card__link" href="{{ post.link }}" target="_blank" rel="noopener">
+  {% else %}
+  <a class="media-card__link" href="{{ base_path }}{{ post.url }}">
+  {% endif %}
+
+    <div class="media-card__image">
+      {% if post.image %}
+        <img src="{% if post.image contains '://' %}{{ post.image }}{% else %}{{ post.image | prepend: '/images/' | prepend: base_path }}{% endif %}" alt="" loading="lazy">
+      {% else %}
+        <div class="media-card__placeholder">
+          <i class="{{ kind_icon }}" aria-hidden="true"></i>
+          <span>{{ post.media }}</span>
+        </div>
+      {% endif %}
+      <span class="media-card__outlet">{{ post.media }}</span>
+    </div>
+
+    <div class="media-card__body">
+      <p class="media-card__meta">
+        <i class="{{ kind_icon }}" aria-hidden="true"></i> {{ kind }} · <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time>
+      </p>
+      <h3 class="media-card__title" itemprop="headline">{{ post.title }}</h3>
+      {% if post.quote %}<p class="media-card__quote">{{ post.quote }}</p>{% endif %}
+      <span class="media-card__cta">Read <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,147 @@
+/* ==========================================================================
+   SECTION COLOURS
+
+   Each part of the site has its own accent colour. A page picks its section
+   with `section: <name>` in its front matter (collections get a default in
+   _config.yml); the layout then adds `section-<name>` to <body>.
+
+   Any element can also borrow another section's colour with the
+   `accent-<name>` class (used e.g. for the topic cards on the home page and
+   the coloured underline of each menu entry).
+
+   For each section:
+     --section-color : the accent itself (icons, borders, fills)
+     --section-ink   : a text-safe version, readable on the page background
+     --section-soft  : a very light tint, for card backgrounds and badges
+   ========================================================================== */
+
+// name             accent    ink (light)  ink (dark)
+$sections: (
+  research:      (#d62828, #c01f1f, #ff7676),   // a clear red
+  insurance:     (#c21b17, #a51612, #ff6a63),   // Generali red
+  impact:        (#f07167, #b9473d, #ff9e94),   // coral, from the palette
+  communication: (#0a66c2, #0a5aa9, #6cb2f7),   // LinkedIn-like blue
+  creative:      (#0081a7, #006d8e, #4fd0da)    // cerulean, from the palette
+);
+
+@each $name, $colors in $sections {
+  $accent: nth($colors, 1);
+  $ink: nth($colors, 2);
+  $ink-dark: nth($colors, 3);
+
+  .section-#{$name},
+  .accent-#{$name} {
+    --section-color: #{$accent};
+    --section-ink: #{$ink};
+    --section-soft: #{mix(#fff, $accent, 90%)};
+  }
+
+  html[data-theme="dark"] .section-#{$name},
+  html[data-theme="dark"] .accent-#{$name} {
+    --section-color: #{$ink-dark};
+    --section-ink: #{$ink-dark};
+    --section-soft: #{mix(#1d2027, $accent, 80%)};
+  }
+
+  /* Links on the page follow the section colour */
+  body.section-#{$name} {
+    --global-link-color: var(--section-ink);
+    --global-link-color-hover: var(--global-text-color);
+    --global-link-color-visited: var(--section-ink);
+    --global-masthead-link-color-hover: var(--section-ink);
+  }
+}
+
+/* A thin coloured band at the top of every page shows the current section */
+.masthead {
+  border-top: 4px solid var(--section-color, var(--global-base-color));
+}
+
+/* Each menu entry is underlined with its own section colour */
+.masthead__menu-item[class*="accent-"] a:hover,
+.masthead__menu-item[class*="accent-"].selected a {
+  color: var(--section-ink);
+  border-bottom: 3px solid var(--section-color);
+}
+
+.page__title {
+  color: var(--global-text-color);
+}
+
+/* Small coloured label, e.g. "Poster", "Journal article" */
+.badge {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  background-color: var(--section-soft);
+  color: var(--section-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Rounded button in the section colour, e.g. "Download PDF" */
+.btn--section {
+  display: inline-block;
+  padding: 0.45em 1em;
+  border: 2px solid var(--section-color);
+  border-radius: 999px;
+  color: var(--section-ink) !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: var(--section-color);
+    color: #fff !important;
+  }
+
+  &.btn--filled {
+    background-color: var(--section-color);
+    color: #fff !important;
+
+    &:hover {
+      filter: brightness(0.9);
+    }
+  }
+
+  i {
+    margin-right: 0.35em;
+  }
+}
+
+/* Group headings (years, publication categories) used on list pages */
+.group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 2em 0 1em;
+  color: var(--section-ink);
+  font-size: 1.6rem;
+  border-bottom: none !important;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--section-color), transparent);
+  }
+}
+
+/* Short introduction paragraph at the top of a section page */
+.section-intro {
+  margin-bottom: 2em;
+  padding: 1em 1.25em;
+  border-left: 4px solid var(--section-color);
+  background-color: var(--section-soft);
+  border-radius: 0 6px 6px 0;
+  font-size: 1rem;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}

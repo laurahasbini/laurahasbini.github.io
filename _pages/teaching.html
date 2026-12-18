@@ -3,10 +3,16 @@ layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
+section: research
 ---
 
 {% include base_path %}
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% comment %} Most recent first. Each entry is a file in _teaching/ (see the fields listed in _includes/archive-single-teaching.html). {% endcomment %}
+{% assign courses = site.teaching | sort: "date" | reverse %}
+
+<div class="teaching-list">
+  {% for post in courses %}
+    {% include archive-single-teaching.html %}
+  {% endfor %}
+</div>

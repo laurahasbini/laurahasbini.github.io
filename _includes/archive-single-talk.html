@@ -1,42 +1,43 @@
+{% comment %}
+  One event on the "Conferences & Workshops" page: a date tile on the left, then the
+  event name, type, venue, location, and the list of contributions given there.
+
+  Front matter used: title, type, venue, location, date, end_date (optional),
+  contributions (list of type/title/url), links (list of label/url), and the text body.
+{% endcomment %}
 {% include base_path %}
 
-{% if post.header.teaser %}
-  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
-{% else %}
-  {% assign teaser = site.teaser %}
-{% endif %}
+{% assign n_contributions = post.contributions.size | default: 0 %}
 
-{% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
-{% else %}
-  {% assign title = post.title %}
-{% endif %}
+<article class="talk" itemscope itemtype="http://schema.org/Event">
 
-<div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-    {% if include.type == "grid" and teaser %}
-      <div class="archive__item-teaser">
-        <img src=
-          {% if teaser contains "://" %}
-            "{{ teaser }}"
-          {% else %}
-            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
-          {% endif %}
-          alt="">
-      </div>
+  <div class="talk__date" aria-label="{{ post.date | date: '%-d %B %Y' }}">
+    <span class="talk__month">{{ post.date | date: "%b" }}</span>
+    <span class="talk__day">
+      {{ post.date | date: "%-d" }}{% if post.end_date %}–{{ post.end_date | date: "%-d" }}{% endif %}
+    </span>
+    {% if post.end_date %}
+      {% assign end_month = post.end_date | date: "%b" %}
+      {% assign start_month = post.date | date: "%b" %}
+      {% if end_month != start_month %}<span class="talk__month talk__month--end">to {{ end_month }}</span>{% endif %}
     {% endif %}
-    <h2 class="archive__item-title" itemprop="headline">
-      {% if post.link %}
-        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-      {% else %}
-        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
-      {% endif %}
-    </h2>
-    {% if post.read_time %}
-      <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
-    {% endif %}
-    {% if post.date %}<p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {{ post.date | date: '%B %d, %Y' }}</p>{% endif %}
-    {% if post.venue %}<p class="archive__item-excerpt" itemprop="description">{{post.type}}, {{ post.venue }},  {{post.location}}</p>{% endif %}
-    {% if post.excerpt %}<div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>{% endif %}
-  </article>
-</div>
+  </div>
+
+  <div class="talk__body">
+    <h3 class="talk__title" itemprop="name">
+      <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ post.title }}</a>
+    </h3>
+
+    <p class="talk__meta">
+      {% if post.type %}<span class="badge talk__type">{{ post.type }}</span>{% endif %}
+      {% if n_contributions > 1 %}<span class="badge talk__count">{{ n_contributions }} contributions</span>{% endif %}
+      {% if post.venue and post.venue != post.title %}<span itemprop="organizer">{{ post.venue }}</span>{% endif %}
+      {% if post.location %}<span class="talk__location" itemprop="location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ post.location }}</span>{% endif %}
+    </p>
+
+    {% include talk-contributions.html talk=post %}
+
+    {% assign description = post.content | strip_html | strip %}
+    {% if description != "" %}<div class="talk__description">{{ post.content }}</div>{% endif %}
+  </div>
+</article>

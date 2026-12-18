@@ -1,0 +1,50 @@
+{% comment %}
+  One publication on the Publications page, shown as a card:
+  figure | title, authors, venue, abstract (collapsible) and links.
+
+  Front matter used (all optional except title):
+    authors, figure, figure_caption, abstract, venue, date, doi, paperurl, slidesurl, bibtexurl
+  Your own name (site.author.citation_name in _config.yml) is highlighted in the author list.
+{% endcomment %}
+{% include base_path %}
+
+{% assign own_name = site.author.citation_name | default: "Hasbini, L." %}
+{% capture own_name_bold %}<strong class="pub__me">{{ own_name }}</strong>{% endcapture %}
+
+<article class="pub-card{% unless post.figure %} pub-card--no-figure{% endunless %}" itemscope itemtype="http://schema.org/ScholarlyArticle">
+
+  {% if post.figure %}
+    <a class="pub-card__figure" href="{{ base_path }}{{ post.url }}">
+      <img src="{{ post.figure | prepend: '/images/' | prepend: base_path }}" alt="{{ post.figure_caption | default: post.title | escape }}" loading="lazy">
+    </a>
+  {% endif %}
+
+  <div class="pub-card__body">
+    <h3 class="pub-card__title" itemprop="headline">
+      <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ post.title }}</a>
+    </h3>
+
+    {% if post.authors %}
+      <p class="pub-card__authors" itemprop="author">{{ post.authors | replace: own_name, own_name_bold }}</p>
+    {% endif %}
+
+    <p class="pub-card__venue">
+      <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+      <em>{{ post.venue }}</em>, {{ post.date | date: "%Y" }}
+    </p>
+
+    {% if post.abstract %}
+      <details class="pub-card__abstract">
+        <summary>Abstract</summary>
+        <p itemprop="abstract">{{ post.abstract }}</p>
+      </details>
+    {% endif %}
+
+    <p class="pub-card__links">
+      {% if post.paperurl %}<a class="btn--section btn--filled" href="{{ post.paperurl }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>PDF</a>{% endif %}
+      {% if post.doi %}<a class="btn--section" href="https://doi.org/{{ post.doi }}"><i class="fa-solid fa-link" aria-hidden="true"></i>DOI</a>{% endif %}
+      {% if post.slidesurl %}<a class="btn--section" href="{{ post.slidesurl }}"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i>Slides</a>{% endif %}
+      {% if post.bibtexurl %}<a class="btn--section" href="{{ post.bibtexurl }}"><i class="fa-solid fa-quote-right" aria-hidden="true"></i>BibTeX</a>{% endif %}
+    </p>
+  </div>
+</article>

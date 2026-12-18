@@ -8,7 +8,7 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-site_theme               : "mint" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
+site_theme               : "laura" # Custom palette, see _sass/theme/_laura_light.scss. Other options: "default", "air", "sunrise", "mint", "dirt", "contrast"
 title                    : "Laura Hasbini"
 title_separator          : "-"
 name                     : &name "Laura Hasbini"
@@ -16,15 +16,16 @@ description              : &description "Laura Hasbini's academic portfolio"   #
 url                      : https://laurahasbini.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "academicpages/academicpages.github.io"
+repository               : "laurahasbini/laurahasbini.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile_Hasbini_Laura.png"
-  name             : "Your Sidebar Name"
+  avatar           : "profile_Hasbini_Laura.jpg"  # file in /images/ (the name and extension must match exactly)
+  name             : "Laura Hasbini"
+  citation_name    : "Hasbini, L."  # how your name appears in author lists; highlighted on the Publications page
   pronouns         : "she/her"  
   bio              : "PhD Student in Climate Sciences at LSCE/IPSL and Generali France"
   location         : "Paris"
@@ -51,7 +52,7 @@ author:
   bitbucket        : # Username - Update with your username on the site
   codepen          : # Username
   dribbble         : # Username
-  github           : "academicpages"
+  github           : "laurahasbini"
   kaggle           : # Username  
   stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
@@ -263,6 +264,7 @@ defaults:
       path: ""
       type: teaching
     values:
+      section: research
       layout: single
       author_profile: true
       share: true
@@ -272,6 +274,7 @@ defaults:
       path: ""
       type: publications
     values:
+      section: research
       layout: single
       author_profile: true
       share: true
@@ -281,6 +284,7 @@ defaults:
       path: ""
       type: portfolio
     values:
+      section: creative
       layout: single
       author_profile: true
       share: true
@@ -290,6 +294,7 @@ defaults:
       path: ""
       type: talks
     values:
+      section: research
       layout: talk
       author_profile: true
       share: true
@@ -298,6 +303,7 @@ defaults:
       path: ""
       type: medias
     values:
+      section: communication
       layout: single
       author_profile: true
       share: true

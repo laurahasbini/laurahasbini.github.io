@@ -1,0 +1,38 @@
+{% comment %}
+  Embeds a video so it can be watched directly on the site.
+
+  Usage:  include video-embed.html with video=... and title=...
+
+  `video` can be:
+    - a YouTube link, as copied from the browser:  https://www.youtube.com/watch?v=RL6wpArIdqQ
+      (youtu.be/... and youtube.com/embed/... links work too)
+    - a Vimeo link:                                 https://vimeo.com/123456789
+    - a video file in the repository:               /files/videos/my-project.mp4  (.mp4 or .webm)
+{% endcomment %}
+{% include base_path %}
+{% assign video = include.video | strip %}
+{% assign video_title = include.title | default: "Video" | escape %}
+
+<div class="video-embed">
+  {% if video contains "youtube.com" or video contains "youtu.be" %}
+    {% if video contains "v=" %}
+      {% assign video_id = video | split: "v=" | last | split: "&" | first %}
+    {% else %}
+      {% assign video_id = video | split: "/" | last | split: "?" | first %}
+    {% endif %}
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ video_id }}" title="{{ video_title }}"
+            loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowfullscreen></iframe>
+
+  {% elsif video contains "vimeo.com" %}
+    {% assign video_id = video | split: "/" | last | split: "?" | first %}
+    <iframe src="https://player.vimeo.com/video/{{ video_id }}" title="{{ video_title }}"
+            loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+  {% else %}
+    <video controls preload="metadata" title="{{ video_title }}">
+      <source src="{% if video contains '://' %}{{ video }}{% else %}{{ base_path }}{{ video }}{% endif %}">
+      Your browser cannot play this video. <a href="{{ base_path }}{{ video }}">Download it</a>.
+    </video>
+  {% endif %}
+</div>

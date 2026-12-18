@@ -45,6 +45,8 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
+        {% if page.collection == 'publications' %}{% include publication-details.html %}{% endif %}
+        {% if page.collection == 'portfolio' and page.video %}{% include video-embed.html video=page.video title=page.title %}{% endif %}
         {{ content }}
 
         {% include /components/citations.html
