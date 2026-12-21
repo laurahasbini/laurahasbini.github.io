@@ -1,7 +1,11 @@
 {% comment %}
   List of contributions (posters, presentations) given at one event, plus its extra links.
   Usage: include talk-contributions.html with talk=post (or talk=page)
+
+  Each contribution: type, title, url (abstract page, optional),
+  file (PDF of the poster/slides, e.g. "/images/conferences/2024_IMSC.pdf", optional) and file_label ("Poster" or "Slides").
 {% endcomment %}
+{% include base_path %}
 {% assign talk = include.talk %}
 
 {% if talk.contributions %}
@@ -10,6 +14,7 @@
       <li>
         <span class="badge">{{ c.type | default: "Presentation" }}</span>
         {% if c.url %}<a href="{{ c.url }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}
+        {% if c.file %}<a class="talk__file" href="{{ base_path }}{{ c.file }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> {{ c.file_label | default: c.type | default: "Material" }} (PDF)</a>{% endif %}
       </li>
     {% endfor %}
   </ul>
