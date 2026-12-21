@@ -35,9 +35,10 @@ jobs:
       - name: Setup Ruby, JRuby and TruffleRuby
         uses: ruby/setup-ruby@v1.328.0
         with:
-          ruby-version: '3.1'
+          # Ruby 3.2+ is required by the Sass compiler used by Jekyll 4 (sass-embedded, google-protobuf)
+          ruby-version: '3.3'
           bundler-cache: true
-          cache-version: 0
+          cache-version: 1
       - name: Install UglifyJS
         run: npm install -g uglify-js
       - name: Minify JS files
