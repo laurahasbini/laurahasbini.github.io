@@ -4,7 +4,7 @@
   Front matter used:
     title   : headline of the article / post
     media   : outlet name, e.g. "Le Monde", "Generali Climate Lab"
-    kind    : e.g. "Press article", "LinkedIn post", "Interview", "Podcast"
+    kind    : e.g. "Press article", "LinkedIn post", "Interview", "Podcast", "Round table"
     date    : publication date
     link    : URL of the original article / post
     image   : illustration, file in /images/ (e.g. "medias/2026_02_LeMonde.jpg") or a full URL
@@ -17,6 +17,7 @@
 {% if kind contains "LinkedIn" %}{% assign kind_icon = "fa-brands fa-linkedin" %}
 {% elsif kind contains "Podcast" %}{% assign kind_icon = "fa-solid fa-podcast" %}
 {% elsif kind contains "Video" or kind contains "TV" %}{% assign kind_icon = "fa-solid fa-video" %}
+{% elsif kind contains "Round table" %}{% assign kind_icon = "fa-solid fa-comments" %}
 {% else %}{% assign kind_icon = "fa-solid fa-newspaper" %}{% endif %}
 
 <article class="media-card" itemscope itemtype="http://schema.org/Article">
